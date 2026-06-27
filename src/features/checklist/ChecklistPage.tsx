@@ -6,10 +6,18 @@ import { evaluate } from '@/domain/heuristic'
 import { saveAssessment, savePhoto } from '@/services/storage'
 import { useAssessmentDraft } from '@/store/assessmentStore'
 import { createId } from '@/lib/id'
-import { Illustration } from '@/components/Illustration'
+import { Illustration, ILLUSTRATION_CAPTION } from '@/components/Illustration'
 import { PhotoCapture } from '@/features/capture/PhotoCapture'
 
 const TOTAL_STEPS = ALL_QUESTIONS.length + 2 // info + preguntas + fotos
+
+/** Nombre legible automático cuando el usuario no ingresa uno. */
+function autoLabel(): string {
+  const now = new Date()
+  const fecha = now.toLocaleDateString('es-VE', { day: '2-digit', month: '2-digit' })
+  const hora = now.toLocaleTimeString('es-VE', { hour: '2-digit', minute: '2-digit' })
+  return `Evaluación ${fecha} ${hora}`
+}
 
 export function ChecklistPage() {
   const navigate = useNavigate()
@@ -23,10 +31,11 @@ export function ChecklistPage() {
   const isPhotoStep = step === TOTAL_STEPS - 1
 
   const canAdvance = useMemo(() => {
-    if (isInfoStep) return draft.buildingLabel.trim().length > 0
+    // Paso de datos: ambos campos son opcionales, siempre se puede avanzar.
+    if (isInfoStep) return true
     if (currentQuestion) return Boolean(draft.answers[currentQuestion.id])
     return true
-  }, [isInfoStep, currentQuestion, draft.buildingLabel, draft.answers])
+  }, [isInfoStep, currentQuestion, draft.answers])
 
   function goNext() {
     if (step < TOTAL_STEPS - 1) setStep((value) => value + 1)
@@ -53,7 +62,8 @@ export function ChecklistPage() {
       const assessment: Assessment = {
         id,
         createdAt: Date.now(),
-        buildingLabel: draft.buildingLabel.trim() || 'Sin nombre',
+        // Si no ingresó nombre, generamos uno legible automáticamente.
+        buildingLabel: draft.buildingLabel.trim() || autoLabel(),
         address: draft.address.trim() || undefined,
         answers,
         photoIds,
@@ -145,11 +155,11 @@ function InfoStep() {
     <section>
       <h2 className="text-xl font-medium text-fg">¿Qué vas a evaluar?</h2>
       <p className="mt-1 text-fg-muted">
-        Ponle un nombre para reconocerla luego (ej. &quot;Mi casa&quot; o &quot;Casa de mamá&quot;).
+        Todo es opcional. Si no pones nombre, le asignaremos uno con la fecha y hora.
       </p>
       <div className="mt-5 space-y-4">
         <label className="block">
-          <span className="meta">Nombre de la edificación *</span>
+          <span className="meta">Nombre de la edificación (opcional)</span>
           <input
             type="text"
             value={buildingLabel}
@@ -188,9 +198,21 @@ function QuestionStep({
 
   if (!question) return null
 
+  const caption = ILLUSTRATION_CAPTION[question.illustrationId]
+
   return (
     <section>
-      <Illustration id={question.illustrationId} className="mx-auto mb-4 h-28 w-40" />
+      <figure className="mb-4">
+        <Illustration
+          id={question.illustrationId}
+          className="mx-auto h-28 w-44 rounded-md border border-border bg-surface p-2"
+        />
+        {caption && (
+          <figcaption className="mt-2 text-center text-xs uppercase tracking-wide text-fg-muted">
+            {caption}
+          </figcaption>
+        )}
+      </figure>
       <h2 className="text-xl font-medium text-fg">{prompt}</h2>
       {help && <p className="mt-1 text-fg-muted">{help}</p>}
 

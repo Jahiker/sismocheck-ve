@@ -1,4 +1,4 @@
-import { useNavigate } from 'react-router-dom'
+import { Link, useNavigate } from 'react-router-dom'
 import { DISCLAIMER_FULL } from '@/constants/disclaimer'
 import { useAssessmentDraft } from '@/store/assessmentStore'
 
@@ -44,7 +44,22 @@ export function HomePage() {
         ))}
       </ol>
 
-      <div className="card mt-8">
+      <Link
+        to="/recursos"
+        className="card mt-6 flex items-center justify-between gap-3 hover:bg-hover"
+      >
+        <span>
+          <span className="block text-fg">Recursos de emergencia</span>
+          <span className="block text-sm text-fg-muted">
+            Autoridades, personas desaparecidas y donaciones
+          </span>
+        </span>
+        <span aria-hidden="true" className="text-accent">
+          →
+        </span>
+      </Link>
+
+      <div className="card mt-6">
         <div className="meta text-warn">Importante</div>
         <p className="mt-1 text-sm text-fg-secondary">{DISCLAIMER_FULL}</p>
       </div>

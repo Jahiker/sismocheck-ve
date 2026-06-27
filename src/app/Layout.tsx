@@ -13,9 +13,14 @@ export function Layout() {
               SismoCheck
             </span>
           </Link>
-          <Link to="/historial" className="text-sm text-fg-muted hover:text-fg">
-            Historial
-          </Link>
+          <nav className="flex items-center gap-4 text-sm">
+            <Link to="/recursos" className="text-fg-muted hover:text-fg">
+              Recursos
+            </Link>
+            <Link to="/historial" className="text-fg-muted hover:text-fg">
+              Historial
+            </Link>
+          </nav>
         </div>
       </header>
 
