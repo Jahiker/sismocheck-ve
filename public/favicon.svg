@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="64" height="64" viewBox="0 0 512 512" role="img" aria-label="SismoCheck">
+  <rect width="512" height="512" rx="96" fill="#0A0A0B"/>
+  <g fill="none" stroke="#D5FF40" stroke-width="30" stroke-linejoin="round" stroke-linecap="round">
+    <rect x="148" y="120" width="216" height="272" rx="10"/>
+    <path d="M256 120 L232 196 L284 244 L240 308 L272 392" stroke="#F87171"/>
+  </g>
+</svg>

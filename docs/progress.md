@@ -1,0 +1,20 @@
+# Progress Log
+
+Registro cronológico de avances del proyecto. Cada entrada documenta qué se hizo, con qué skill y qué quedó pendiente.
+
+---
+
+## 2026-06-27 — jr-vision — SismoCheck VE
+Created docs/vision.md (v1.0). Pendientes: metodología/aval técnico-legal, disclaimer final, nombre definitivo.
+
+## 2026-06-27 — jr-arch — SismoCheck VE
+Created docs/architecture.md and PROJECT.md. Stack: React 18 + Vite + TS, PWA 100% cliente, Zustand, IndexedDB (idb), vite-plugin-pwa, jsPDF/html-to-image, deploy GitHub Pages; serverless en Fase 2. Integrado JKR Design System como tokens (color/tipo, dark-mode-first; semáforo = success/warn/error; fuentes auto-hospedadas para offline). Pendientes: fuente normativa exacta + validador de la heurística, disclaimer final, nombre del repo (define base path).
+
+## 2026-06-27 — jr-roadmap — SismoCheck VE
+Created docs/roadmap.md and 19 spec placeholders in specs/ (+ specs/fixes/). MVP = 14 features (6 Fundación + 8 Núcleo), Fase 2 = 5. Fase 1 arranca con #1 setup-scaffold; camino crítico de producto: #7 checklist-definition → #8 heuristic-engine → #9 wizard → #10 result.
+
+## 2026-06-27 — deep-research — Respaldo metodológico del checklist
+Investigación citada (23 afirmaciones verificadas) guardada en docs/research/checklist-methodology-research.md. Base: ATC-20 (6 condiciones, posteo verde/amarillo/rojo), ANIH Boletín 61 VE (riesgo más desfavorable domina), FUNVISIS (no reingresar), umbrales de grieta (JBDPA, referencias visuales en vez de mm). Ajuste de producto: quitar pregunta de colapso; lenguaje accesible + ejemplo gráfico por pregunta.
+
+## 2026-06-27 — autopiloto MVP — SismoCheck VE
+Implementadas y verificadas las 14 specs del MVP (Fase 0 + Fase 1). Stack montado: Vite+React+TS, Tailwind con tokens JKR, fuentes self-host (subset latino), HashRouter, IndexedDB (idb), Zustand, vite-plugin-pwa, jsPDF+html-to-image (lazy). Verificación: tsc limpio, 10/10 tests (heurística), build OK (bundle inicial 243 kB, SW+manifest generados, 34 entradas precache), smoke E2E con navegador (home, wizard+validación+ilustración, resultado rojo, historial). Bloqueante antes de publicar: validación de la heurística por ingeniero colegiado + disclaimer legal final + texto COVENIN 1756.

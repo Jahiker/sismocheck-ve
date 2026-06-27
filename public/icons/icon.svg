@@ -1,0 +1,15 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="512" height="512" viewBox="0 0 512 512" role="img" aria-label="SismoCheck">
+  <rect width="512" height="512" rx="96" fill="#0A0A0B"/>
+  <g fill="none" stroke="#D5FF40" stroke-width="22" stroke-linejoin="round" stroke-linecap="round">
+    <rect x="148" y="120" width="216" height="272" rx="10"/>
+    <!-- crack -->
+    <path d="M256 120 L232 196 L284 244 L240 308 L272 392" stroke="#F87171"/>
+    <!-- windows -->
+    <g stroke="#D5FF40" stroke-width="14">
+      <line x1="186" y1="168" x2="220" y2="168"/>
+      <line x1="186" y1="232" x2="214" y2="232"/>
+      <line x1="300" y1="180" x2="328" y2="180"/>
+      <line x1="306" y1="300" x2="328" y2="300"/>
+    </g>
+  </g>
+</svg>
