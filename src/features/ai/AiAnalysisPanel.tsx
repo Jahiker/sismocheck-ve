@@ -21,7 +21,14 @@ const SEVERITY_CLASS: Record<AiSeverity, string> = {
  * Solo se renderiza si la IA está habilitada (VITE_AI_API_URL). El usuario
  * decide cuándo usarlo, de modo que el gasto solo ocurre bajo demanda.
  */
-export function AiAnalysisPanel({ photo }: { photo: Blob }) {
+export function AiAnalysisPanel({
+  photo,
+  onResult,
+}: {
+  photo: Blob
+  /** Se invoca al obtener un veredicto, p. ej. para construir un reporte compartible. */
+  onResult?: (verdict: AiVerdict) => void
+}) {
   const [state, setState] = useState<'idle' | 'loading' | 'done' | 'error'>('idle')
   const [verdict, setVerdict] = useState<AiVerdict | null>(null)
   const [error, setError] = useState<string | null>(null)
@@ -33,6 +40,7 @@ export function AiAnalysisPanel({ photo }: { photo: Blob }) {
       const result = await analyzePhoto(photo)
       setVerdict(result)
       setState('done')
+      onResult?.(result)
     } catch (caught) {
       setError(caught instanceof Error ? caught.message : 'Error desconocido.')
       setState('error')
