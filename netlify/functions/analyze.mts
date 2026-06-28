@@ -1,20 +1,34 @@
-import Anthropic from '@anthropic-ai/sdk'
+import { GoogleGenAI, Type } from '@google/genai'
 
 /**
- * Proxy de análisis de imagen (SEGUNDA SEÑAL preliminar) hacia Claude Haiku 4.5.
+ * Proxy de análisis de imagen (SEGUNDA SEÑAL preliminar) hacia Google Gemini Flash.
  * La API key vive solo en el entorno de Netlify, nunca en el cliente.
  *
  * Variables de entorno:
- *   ANTHROPIC_API_KEY  (requerida) — clave de Anthropic
- *   ALLOWED_ORIGINS    (recomendada) — orígenes permitidos separados por coma
- *                       p.ej. "https://jahiker.github.io,http://localhost:5173"
+ *   GEMINI_API_KEY  (requerida) — clave del API de Google AI Studio (tier gratis)
+ *   ALLOWED_ORIGINS (recomendada) — orígenes permitidos separados por coma
+ *                    p.ej. "https://jahiker.github.io,http://localhost:5173"
  *
  * Guardrails incluidos: allowlist de origen (CORS), solo POST, límite de tamaño.
- * Tope de gasto definitivo: configúralo también en la consola de Anthropic.
+ * Tope de gasto definitivo: configúralo también en la consola de Google AI Studio.
+ * Nota: el tier gratis de Gemini puede usar los datos para entrenamiento.
  */
 
-const MODEL = 'claude-haiku-4-5'
+const MODEL = 'gemini-2.5-flash' // usa 'gemini-2.0-flash' si topas el rate limit gratuito
 const MAX_BASE64_CHARS = 3_000_000 // ~2,2 MB de imagen
+
+/** Esquema de salida: obliga a Gemini a devolver JSON con la forma de AiVerdict. */
+const VERDICT_SCHEMA = {
+  type: Type.OBJECT,
+  properties: {
+    observaciones: { type: Type.STRING },
+    patrones: { type: Type.ARRAY, items: { type: Type.STRING } },
+    severidadSugerida: { type: Type.STRING, enum: ['ninguna', 'leve', 'moderada', 'grave'] },
+    confianza: { type: Type.STRING, enum: ['baja', 'media', 'alta'] },
+    advertencia: { type: Type.STRING },
+  },
+  required: ['observaciones', 'patrones', 'severidadSugerida', 'confianza', 'advertencia'],
+}
 
 const SYSTEM = [
   'Eres un asistente que ofrece una SEGUNDA SEÑAL preliminar sobre daños visibles',
@@ -77,7 +91,7 @@ export default async (req: Request): Promise<Response> => {
     return jsonResponse({ error: 'Origen no permitido' }, 403, cors)
   }
 
-  const apiKey = process.env.ANTHROPIC_API_KEY
+  const apiKey = process.env.GEMINI_API_KEY
   if (!apiKey) return jsonResponse({ error: 'Servidor sin configurar (falta API key)' }, 500, cors)
 
   let payload: { imageBase64?: unknown; mediaType?: unknown }
@@ -99,39 +113,33 @@ export default async (req: Request): Promise<Response> => {
       ? payload.mediaType
       : 'image/jpeg'
 
-  const client = new Anthropic({ apiKey })
+  const ai = new GoogleGenAI({ apiKey })
 
   try {
-    const message = await client.messages.create({
+    const response = await ai.models.generateContent({
       model: MODEL,
-      max_tokens: 1024,
-      system: SYSTEM,
-      messages: [
+      contents: [
         {
           role: 'user',
-          content: [
+          parts: [
+            { inlineData: { mimeType: mediaType, data: imageBase64 } },
             {
-              type: 'image',
-              source: {
-                type: 'base64',
-                media_type: mediaType as 'image/jpeg' | 'image/png' | 'image/webp',
-                data: imageBase64,
-              },
-            },
-            {
-              type: 'text',
               text: 'Analiza esta foto de un posible daño estructural y responde solo con el JSON indicado.',
             },
           ],
         },
       ],
+      config: {
+        systemInstruction: SYSTEM,
+        maxOutputTokens: 1024,
+        responseMimeType: 'application/json',
+        responseSchema: VERDICT_SCHEMA,
+      },
     })
 
-    const textBlock = message.content.find((block) => block.type === 'text')
-    const text = textBlock && 'text' in textBlock ? textBlock.text : ''
-    const verdict = parseVerdict(text)
+    const verdict = parseVerdict(response.text ?? '')
 
-    return jsonResponse({ verdict, usage: message.usage }, 200, cors)
+    return jsonResponse({ verdict, usage: response.usageMetadata }, 200, cors)
   } catch (error) {
     const detail = error instanceof Error ? error.message : String(error)
     return jsonResponse({ error: 'No se pudo analizar la imagen', detail }, 502, cors)
