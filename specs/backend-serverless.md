@@ -17,6 +17,8 @@
 - **Mapa agregado** de daños reportados (vista de calor / marcadores), respetando privacidad.
 - Endurecer la infra existente para uso no-prueba: **rate-limit por IP** y **tope mensual**
   (p. ej. con Netlify Blobs), además del límite de gasto en la consola del proveedor de IA.
+  - ✅ Hecho: el 429/RESOURCE_EXHAUSTED de Gemini se reporta como HTTP 429 con mensaje amable
+    (ver [[ai-vision-assist]], `analyze.mts`). Falta el rate-limit propio por IP y el tope mensual.
 
 ## Ya construido (vía ai-vision-assist, ver esa spec)
 - `netlify/functions/analyze.mts` — proxy serverless (Gemini Flash), key solo en entorno.

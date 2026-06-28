@@ -147,6 +147,22 @@ export default async (req: Request): Promise<Response> => {
     return jsonResponse({ verdict, usage: response.usageMetadata }, 200, cors)
   } catch (error) {
     const detail = error instanceof Error ? error.message : String(error)
+    // El tier gratis de Gemini limita las solicitudes por minuto: al superarlas
+    // devuelve 429 / RESOURCE_EXHAUSTED. Lo pasamos como 429 con mensaje amable
+    // en vez de un 502 genérico, para que el usuario sepa que solo debe esperar.
+    const status = (error as { status?: number })?.status
+    const isRateLimited =
+      status === 429 || /\b429\b|RESOURCE_EXHAUSTED|quota|rate.?limit/i.test(detail)
+    if (isRateLimited) {
+      return jsonResponse(
+        {
+          error:
+            'El servicio de IA está recibiendo muchas solicitudes ahora mismo. Espera alrededor de un minuto y vuelve a intentarlo.',
+        },
+        429,
+        cors,
+      )
+    }
     return jsonResponse({ error: 'No se pudo analizar la imagen', detail }, 502, cors)
   }
 }

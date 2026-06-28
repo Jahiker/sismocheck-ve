@@ -22,13 +22,15 @@ export async function analyzePhoto(blob: Blob): Promise<AiVerdict> {
     body: JSON.stringify({ imageBase64: base64, mediaType }),
   })
 
-  if (!response.ok) {
-    throw new Error(`El servidor respondió ${response.status}.`)
-  }
+  // Leemos el cuerpo primero para mostrar el mensaje del servidor (p. ej. el aviso
+  // amable de rate-limit 429) en vez de un código genérico.
+  const data = (await response.json().catch(() => null)) as {
+    verdict?: AiVerdict
+    error?: string
+  } | null
 
-  const data = (await response.json()) as { verdict?: AiVerdict; error?: string }
-  if (!data.verdict) {
-    throw new Error(data.error ?? 'Respuesta inválida del servidor.')
+  if (!response.ok || !data?.verdict) {
+    throw new Error(data?.error ?? `No se pudo analizar la imagen (error ${response.status}).`)
   }
   return data.verdict
 }
