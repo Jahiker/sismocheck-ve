@@ -1,42 +1,19 @@
-import { useRef, type ChangeEvent } from 'react'
 import { useAssessmentDraft } from '@/store/assessmentStore'
+import { PhotoPicker } from './PhotoPicker'
 
 /**
- * Captura de fotos del daño. Usa input file con `capture="environment"`:
- * abre la cámara trasera en móvil con máxima compatibilidad. Las fotos son
- * evidencia (no se analizan automáticamente) y quedan solo en el dispositivo.
+ * Captura de fotos del daño. Ofrece cámara y galería (ver PhotoPicker). Las fotos
+ * son evidencia (no se analizan automáticamente) y quedan solo en el dispositivo.
  */
 export function PhotoCapture() {
   const photos = useAssessmentDraft((state) => state.photos)
   const addPhoto = useAssessmentDraft((state) => state.addPhoto)
   const removePhoto = useAssessmentDraft((state) => state.removePhoto)
-  const inputRef = useRef<HTMLInputElement>(null)
-
-  function handleFiles(event: ChangeEvent<HTMLInputElement>) {
-    const files = event.target.files
-    if (files) {
-      Array.from(files).forEach((file) => addPhoto(file))
-    }
-    event.target.value = ''
-  }
 
   return (
     <div>
-      <input
-        ref={inputRef}
-        type="file"
-        accept="image/*"
-        capture="environment"
-        multiple
-        onChange={handleFiles}
-        className="sr-only"
-        aria-hidden="true"
-        tabIndex={-1}
-      />
-
-      <button type="button" className="btn-secondary w-full" onClick={() => inputRef.current?.click()}>
-        <span aria-hidden="true">📷</span> Tomar o elegir foto
-      </button>
+      {/* spec: specs/photo-capture.md (v1.1) — cámara o galería */}
+      <PhotoPicker multiple onPick={(files) => files.forEach((file) => addPhoto(file))} />
 
       {photos.length > 0 && (
         <ul className="mt-4 grid grid-cols-3 gap-3">

@@ -1,6 +1,8 @@
 import { Link, useNavigate } from 'react-router-dom'
 import { DISCLAIMER_FULL } from '@/constants/disclaimer'
 import { useAssessmentDraft } from '@/store/assessmentStore'
+import { HospitalIcon } from '@/components/HospitalIcon'
+import { AI_ENABLED } from '@/features/ai/analyzeImage'
 
 export function HomePage() {
   const navigate = useNavigate()
@@ -29,6 +31,17 @@ export function HomePage() {
         Iniciar evaluación
       </button>
 
+      {/* spec: specs/home-onboarding.md (FR-B) — análisis fotográfico directo (opt-in IA) */}
+      {AI_ENABLED && (
+        <button
+          type="button"
+          className="btn-secondary mt-3 w-full"
+          onClick={() => navigate('/analisis')}
+        >
+          <span aria-hidden="true">📷</span> Analizar una foto
+        </button>
+      )}
+
       <ol className="mt-8 space-y-3">
         {[
           'Responde el checklist guiado (con dibujos de ejemplo).',
@@ -44,17 +57,19 @@ export function HomePage() {
         ))}
       </ol>
 
+      {/* spec: specs/home-onboarding.md (FR-A) — Recursos con protagonismo: danger + icono hospital */}
       <Link
         to="/recursos"
-        className="card mt-6 flex items-center justify-between gap-3 hover:bg-hover"
+        className="mt-6 flex items-center gap-3 rounded-lg border border-risk-red bg-surface p-5 hover:bg-hover"
       >
-        <span>
-          <span className="block text-fg">Recursos de emergencia</span>
+        <HospitalIcon className="h-9 w-9 flex-none text-risk-red" />
+        <span className="flex-1">
+          <span className="block font-medium text-risk-red">Recursos de emergencia</span>
           <span className="block text-sm text-fg-muted">
             Autoridades, personas desaparecidas y donaciones
           </span>
         </span>
-        <span aria-hidden="true" className="text-accent">
+        <span aria-hidden="true" className="text-risk-red">
           →
         </span>
       </Link>

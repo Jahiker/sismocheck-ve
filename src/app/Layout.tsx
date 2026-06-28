@@ -1,5 +1,6 @@
 import { Link, Outlet } from 'react-router-dom'
 import { DisclaimerBanner } from '@/components/DisclaimerBanner'
+import { HospitalIcon } from '@/components/HospitalIcon'
 
 /** Shell de la app: marca, banner de disclaimer permanente y contenedor central. */
 export function Layout() {
@@ -14,7 +15,12 @@ export function Layout() {
             </span>
           </Link>
           <nav className="flex items-center gap-4 text-sm">
-            <Link to="/recursos" className="text-fg-muted hover:text-fg">
+            {/* spec: specs/home-onboarding.md (FR-A) — Recursos con acento danger + icono */}
+            <Link
+              to="/recursos"
+              className="flex items-center gap-1 font-medium text-risk-red hover:opacity-80"
+            >
+              <HospitalIcon className="h-4 w-4" />
               Recursos
             </Link>
             <Link to="/historial" className="text-fg-muted hover:text-fg">

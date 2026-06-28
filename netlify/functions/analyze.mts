@@ -134,6 +134,11 @@ export default async (req: Request): Promise<Response> => {
         maxOutputTokens: 1024,
         responseMimeType: 'application/json',
         responseSchema: VERDICT_SCHEMA,
+        // gemini-2.5-flash es un modelo "thinking": sin este tope, el razonamiento
+        // consume maxOutputTokens y trunca el JSON (finishReason MAX_TOKENS → texto
+        // vacío → "Respuesta sin JSON"). Para una extracción estructurada no hace
+        // falta thinking; desactivarlo lo hace determinista, más rápido y barato.
+        thinkingConfig: { thinkingBudget: 0 },
       },
     })
 

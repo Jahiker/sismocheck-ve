@@ -1,7 +1,7 @@
 # Apoyo de IA de visión (segunda señal)
-**Status:** Verified | **Version:** 1.0
+**Status:** Implemented | **Version:** 1.1
 **Roadmap:** #19 — Extensiones (Fase 2)
-**Depends on:** specs/photo-capture.md, specs/result-screen.md, specs/backend-serverless.md
+**Depends on:** specs/photo-capture.md, specs/result-screen.md, specs/backend-serverless.md, specs/home-onboarding.md
 
 > Implementada y verificada en producción (https://sismocheck-ve.netlify.app). Panel opt-in que
 > envía la primera foto a un proxy serverless (Google Gemini Flash, visión) y muestra una segunda
@@ -25,6 +25,11 @@ daño, sin comprometer el principio del MVP (100% offline y sin costo por defect
 - **FR-6** Estados `idle | loading | done | error` con mensajes claros; requiere conexión.
 - **FR-7** La IA es **segunda señal y NO determina el resultado**; el semáforo lo fija el checklist.
   Disclaimer visible en el panel.
+- **FR-8** ✨ Nuevo en v1.1: **punto de entrada directo desde Home** ([[home-onboarding]]). El
+  usuario puede tomar o **subir una foto desde la galería** ([[photo-capture]]) y obtener la segunda
+  señal de IA **sin completar el checklist**. Solo disponible si la IA está habilitada
+  (`AI_ENABLED`). Mantiene el mismo disclaimer de FR-7: es una señal preliminar, no un dictamen, y
+  para el riesgo estructural recomienda hacer la evaluación completa.
 
 ## Backend (delegado a specs/backend-serverless.md)
 - Proxy `netlify/functions/analyze.mts` → **Google Gemini 2.5 Flash** (visión) con salida JSON
@@ -44,13 +49,39 @@ daño, sin comprometer el principio del MVP (100% offline y sin costo por defect
 - `src/features/ai/types.ts` — `AiVerdict`, `AiSeverity`.
 - `src/features/ai/resizeImage.ts` — `resizeImageToBase64()`.
 - `src/features/ai/analyzeImage.ts` — `AI_ENABLED`, `analyzePhoto()` (lee `VITE_AI_API_URL`).
-- `src/features/ai/AiAnalysisPanel.tsx` — panel opt-in.
+- `src/features/ai/AiAnalysisPanel.tsx` — panel opt-in (reutilizado en resultado y análisis directo).
+- `src/features/ai/PhotoAnalysisPage.tsx` — ✨ v1.1: vista de análisis directo (ruta `/analisis`).
+- `src/features/capture/PhotoPicker.tsx` — ✨ v1.1: picker cámara/galería reutilizable.
 - `src/features/result/ResultPage.tsx` — integración (`{AI_ENABLED && firstPhoto && <AiAnalysisPanel/>}`).
+- `src/app/App.tsx` — ✨ v1.1: ruta `/analisis`.
 - `src/vite-env.d.ts` — tipado de `VITE_AI_API_URL`.
 - `netlify/functions/analyze.mts`, `netlify.toml`, `.env.example` — backend serverless.
 - `docs/ai-backend-netlify.md` — guía de despliegue.
+
+## Affected Files (v1.1 — jr-exe-spec)
+| Archivo | Acción | Descripción |
+|---|---|---|
+| `src/features/ai/PhotoAnalysisPage.tsx` | CREATE | Vista de análisis directo (foto → IA, sin checklist) |
+| `src/features/capture/PhotoPicker.tsx` | CREATE | Picker cámara/galería reutilizable |
+| `src/app/App.tsx` | MODIFY | Ruta `/analisis` |
+| `src/features/ai/AiAnalysisPanel.tsx` | MODIFY | Copy genérico ("sobre la foto") para reutilizar fuera del resultado |
+| `netlify/functions/analyze.mts` | MODIFY | Fix: `thinkingConfig: { thinkingBudget: 0 }` (evita truncar el JSON con gemini-2.5-flash) |
+
+## Delta v1.1
+### Cambia respecto a v1.0
+- Nuevo **punto de entrada directo desde Home** (FR-8): foto (cámara o galería) → análisis de IA
+  sin checklist.
+### No cambia
+- El panel opt-in en la pantalla de resultado (FR-1…FR-7), el backend, los guardrails ni el
+  contrato. La IA sigue siendo segunda señal opcional que no determina el semáforo.
+### Riesgo de regresión
+- Bajo. Reutiliza `analyzePhoto()` y `AiAnalysisPanel`/lógica existente; suma una ruta/vista nueva
+  y un punto de captura. Afectados previstos: `src/features/ai/*` (nueva vista de análisis directo),
+  `src/features/home/HomePage.tsx`, ruteo en `src/app/App.tsx`, `src/features/capture/PhotoCapture.tsx`.
 
 ## Historial
 | Versión | Fecha | Cambio |
 |---|---|---|
 | 1.0 | 2026-06-28 | jr-build-spec — oficializa la feature implementada; backend migrado a Gemini Flash y desplegado en Netlify (verificado en prod) |
+| 1.1 | 2026-06-28 | jr-iterate-spec — punto de entrada directo desde Home (foto cámara/galería → IA sin checklist) |
+| 1.1 | 2026-06-28 | jr-exe-spec — implementado (PhotoAnalysisPage + ruta /analisis); verificado en navegador con netlify dev; fix de thinking en el proxy (truncado intermitente del JSON) |

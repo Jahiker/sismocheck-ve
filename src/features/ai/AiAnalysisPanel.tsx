@@ -43,7 +43,7 @@ export function AiAnalysisPanel({ photo }: { photo: Blob }) {
     <div className="card mt-6">
       <div className="meta">Análisis con IA (opcional)</div>
       <p className="mt-1 text-sm text-fg-muted">
-        Una segunda opinión preliminar sobre la primera foto. Requiere conexión. No determina el
+        Una segunda opinión preliminar sobre la foto. Requiere conexión. No determina el
         resultado: el riesgo lo define el checklist.
       </p>
 

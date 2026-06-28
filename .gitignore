@@ -8,3 +8,5 @@ coverage
 *.log
 .env
 .netlify
+.playwright-mcp
+deno.lock
