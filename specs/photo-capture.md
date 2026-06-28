@@ -1,5 +1,5 @@
 # Captura de foto (input capture) → blob
-**Status:** Implemented | **Version:** 1.1
+**Status:** Verified | **Version:** 1.1
 **Roadmap:** #11 — Captura & Evidencia
 **Depends on:** specs/storage-indexeddb.md
 > Implementada y verificada en el autopiloto del MVP (build + tests + smoke E2E). Ver docs/architecture.md y el código en src/.
@@ -30,3 +30,4 @@
 |---|---|---|
 | 1.1 | 2026-06-28 | jr-iterate-spec — permitir subir desde galería además de cámara |
 | 1.1 | 2026-06-28 | jr-exe-spec — implementado (PhotoPicker cámara/galería) y verificado en navegador |
+| 1.1 | 2026-06-28 | jr-verify-spec — Verified. Cobertura 100% (cámara + galería + reuso en checklist y análisis directo + blob/persistencia). Gaps: 0. tsc limpio, 10/10 tests |

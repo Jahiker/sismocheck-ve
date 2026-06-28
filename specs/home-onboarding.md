@@ -1,5 +1,5 @@
 # Home / inicio + onboarding con disclaimer
-**Status:** Implemented | **Version:** 1.2
+**Status:** Verified | **Version:** 1.2
 **Roadmap:** #12 — Flujo de usuario
 **Depends on:** specs/routing-shell.md, specs/emergency-contacts.md, specs/ai-vision-assist.md
 > Implementada y verificada en el autopiloto del MVP (build + tests + smoke E2E). Ver docs/architecture.md y el código en src/.
@@ -45,3 +45,4 @@
 | 1.1 | 2026-06-27 | jr-iterate-spec — enlace a la página de recursos de emergencia |
 | 1.2 | 2026-06-28 | jr-iterate-spec — enlace /recursos con estilo danger + icono hospital, y botón de análisis fotográfico directo en Home |
 | 1.2 | 2026-06-28 | jr-exe-spec — implementado y verificado en navegador (Home + shell) |
+| 1.2 | 2026-06-28 | jr-verify-spec — Verified. Cobertura 100% (FR-A danger+hospital en Home y shell; FR-B botón análisis gated por AI_ENABLED; onboarding/disclaimer/CTA intactos). Gaps: 0. tsc limpio, 10/10 tests |

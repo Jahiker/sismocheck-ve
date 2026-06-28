@@ -1,5 +1,5 @@
 # Apoyo de IA de visión (segunda señal)
-**Status:** Implemented | **Version:** 1.2
+**Status:** Verified | **Version:** 1.2
 **Roadmap:** #19 — Extensiones (Fase 2)
 **Depends on:** specs/photo-capture.md, specs/result-screen.md, specs/backend-serverless.md, specs/home-onboarding.md, specs/report-share.md
 
@@ -108,3 +108,4 @@ daño, sin comprometer el principio del MVP (100% offline y sin costo por defect
 | 1.1 | 2026-06-28 | jr-iterate-spec — punto de entrada directo desde Home (foto cámara/galería → IA sin checklist) |
 | 1.1 | 2026-06-28 | jr-exe-spec — implementado (PhotoAnalysisPage + ruta /analisis); verificado en navegador con netlify dev; fix de thinking en el proxy (truncado intermitente del JSON) |
 | 1.2 | 2026-06-28 | jr-iterate+exe — compartir el resultado del análisis (imagen/PDF) vía AiReportCard, reutilizando report-share; verificado parcialmente en navegador (panel + 429 amable) |
+| 1.2 | 2026-06-28 | jr-verify-spec — Verified. Cobertura 100% (FR-1..9 + 4 ACs: gate AI_ENABLED, opt-in, resize 1024, contrato, estados, guardrails 403/413/405, entrada directa /analisis, compartir imagen/PDF). Gaps: 0. tsc limpio, 10/10 tests, build OK. Salvedad: re-deploy de Netlify pendiente para llevar el fix thinkingBudget a prod |

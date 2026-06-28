@@ -48,3 +48,10 @@ Implementadas las 3 iteraciones (Status: Implemented). Nuevos: `src/components/H
 
 ## 2026-06-28 — ai-vision-assist v1.2 — compartir el resultado del análisis de foto
 FR-9: tras el análisis directo, botones para **compartir como imagen** (Web Share API + fallback descarga) o **descargar en PDF**, reutilizando `shareReportImage`/`downloadReportPdf` (report-share). Nuevo `src/features/ai/AiReportCard.tsx` (tarjeta foto+veredicto, colores hex para html-to-image). `AiAnalysisPanel` gana callback opcional `onResult` (ResultPage no lo usa → sin impacto). `PhotoAnalysisPage` cablea botones + tarjeta offscreen. Verificado: tsc limpio, 10/10 tests, build OK, lint sin nuevos warnings; en navegador (netlify dev) se validó el panel y, de paso, el mensaje amable de 429. El compartir reutiliza utilidades ya probadas en ResultPage (prod). Pendiente de prueba E2E del usuario tras deploy (limitado por rate-limit del tier gratis durante la verificación).
+
+## 2026-06-28 — jr-drift + jr-verify-spec — cierre de las 3 specs Implemented
+Drift (read-only): sin coverage drift; 1 spec drift controlado (`result-screen`, autodocumentado en `## Post-verification changes` — panel IA opt-in, semáforo sin cambios); trazabilidad `// spec:` intacta (4 comentarios, todos a specs válidas). Verificadas las 3 specs Implemented (modo default, auditoría de cobertura de código), todas a **Verified** con cobertura 100% y 0 gaps:
+- `photo-capture` v1.1: cámara + galería (PhotoPicker) reusado en checklist y análisis directo; blob/persistencia intactos.
+- `home-onboarding` v1.2: FR-A /recursos danger + icono hospital (Home y shell); FR-B botón "Analizar una foto" gated por AI_ENABLED; onboarding/disclaimer/CTA sin cambios.
+- `ai-vision-assist` v1.2: FR-1..9 + 4 ACs (gate, opt-in, resize 1024, contrato, estados, guardrails 403/413/405, entrada directa /analisis, compartir imagen/PDF).
+Gates: tsc limpio, 10/10 tests, build OK (precache 34 entradas). **Pendiente (ops, no bloquea specs):** re-deploy de Netlify para llevar el fix `thinkingBudget: 0` y el 429 amable a producción; prueba E2E del usuario de FR-9 (compartir) en vivo.
