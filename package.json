@@ -15,16 +15,17 @@
     "format": "prettier --write ."
   },
   "dependencies": {
+    "@anthropic-ai/sdk": "^0.106.0",
+    "@fontsource-variable/geist": "^5.1.0",
+    "@fontsource-variable/geist-mono": "^5.1.0",
+    "@fontsource/instrument-serif": "^5.1.0",
+    "html-to-image": "^1.11.11",
     "idb": "^8.0.0",
     "jspdf": "^2.5.2",
-    "html-to-image": "^1.11.11",
     "react": "^18.3.1",
     "react-dom": "^18.3.1",
     "react-router-dom": "^6.26.2",
-    "zustand": "^4.5.5",
-    "@fontsource-variable/geist": "^5.1.0",
-    "@fontsource-variable/geist-mono": "^5.1.0",
-    "@fontsource/instrument-serif": "^5.1.0"
+    "zustand": "^4.5.5"
   },
   "devDependencies": {
     "@testing-library/jest-dom": "^6.4.8",

@@ -6,11 +6,13 @@ import { getAssessment, getPhotosByAssessment } from '@/services/storage'
 import { RiskTrafficLight } from '@/components/RiskTrafficLight'
 import { ReportCard } from '@/features/report/ReportCard'
 import { downloadReportPdf, shareReportImage } from '@/features/report/generateReport'
+import { AI_ENABLED } from '@/features/ai/analyzeImage'
+import { AiAnalysisPanel } from '@/features/ai/AiAnalysisPanel'
 
 type LoadState =
   | { status: 'loading' }
   | { status: 'missing' }
-  | { status: 'ready'; assessment: Assessment; photoUrls: string[] }
+  | { status: 'ready'; assessment: Assessment; photoUrls: string[]; firstPhoto: Blob | null }
 
 export function ResultPage() {
   const { assessmentId } = useParams<{ assessmentId: string }>()
@@ -36,7 +38,8 @@ export function ResultPage() {
         createdUrls.push(url)
         return url
       })
-      if (active) setState({ status: 'ready', assessment, photoUrls })
+      const firstPhoto = photos[0]?.blob ?? null
+      if (active) setState({ status: 'ready', assessment, photoUrls, firstPhoto })
     }
 
     void load()
@@ -60,7 +63,7 @@ export function ResultPage() {
     )
   }
 
-  const { assessment, photoUrls } = state
+  const { assessment, photoUrls, firstPhoto } = state
   const info = RISK_INFO[assessment.riskLevel]
   const baseName = `sismocheck-${assessment.buildingLabel.replace(/\s+/g, '-').toLowerCase()}`
 
@@ -120,6 +123,8 @@ export function ResultPage() {
           {notice}
         </p>
       )}
+
+      {AI_ENABLED && firstPhoto && <AiAnalysisPanel photo={firstPhoto} />}
 
       <div className="mt-8 flex flex-wrap gap-4 border-t border-border pt-6">
         <Link to="/evaluacion" className="text-accent hover:text-accent-hover">

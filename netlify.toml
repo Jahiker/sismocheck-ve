@@ -1,0 +1,13 @@
+# Configuración de Netlify para el backend serverless de prueba (proxy de IA).
+# Puedes desplegar solo las funciones, o también el sitio (publish = dist).
+
+[build]
+  command = "npm run build"
+  publish = "dist"
+  functions = "netlify/functions"
+
+[functions]
+  node_bundler = "esbuild"
+
+# La función queda disponible en:
+#   https://<tu-sitio>.netlify.app/.netlify/functions/analyze

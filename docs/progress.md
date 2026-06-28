@@ -19,6 +19,9 @@ Investigación citada (23 afirmaciones verificadas) guardada en docs/research/ch
 ## 2026-06-27 — autopiloto MVP — SismoCheck VE
 Publicado: repo https://github.com/Jahiker/sismocheck-ve (público) y deploy en vivo en https://jahiker.github.io/sismocheck-ve/ vía GitHub Actions (build+deploy verde, base path /sismocheck-ve/ correcto).
 
+## 2026-06-27 — Fase 2 (prueba) — ai-vision-assist vía Netlify
+Primera prueba del análisis de imagen con IA (segunda señal). Backend: netlify/functions/analyze.mts (proxy a Claude Haiku 4.5 visión, @anthropic-ai/sdk, guardrails CORS/método/tamaño, key solo en env). Frontend: src/features/ai/ (resize a 1024px + analyze), panel opt-in en ResultPage, gated por VITE_AI_API_URL (apagado por defecto → sitio en vivo sin cambios, sin costo). Docs: docs/ai-backend-netlify.md. Costo ~US$0,003/imagen (Haiku). Pendiente del usuario: login Netlify + set ANTHROPIC_API_KEY/ALLOWED_ORIGINS + conectar VITE_AI_API_URL. Endurecer luego: rate-limit por IP + tope mensual. Verificado: tsc, 10/10 tests, build (SDK no se bundlea).
+
 ## 2026-06-27 — jr-iterate-spec — wizard + checklist-definition + home + nueva emergency-contacts
 3 cambios (modo default). (1) checklist-wizard v1.1: campos del paso 1 opcionales + nombre automático "Evaluación DD/MM HH:MM". (2) checklist-definition v1.1: ilustraciones rediseñadas (columna vs pared de bloque vs divisoria) + etiqueta por gráfico. (3) home-onboarding v1.1 + nueva spec emergency-contacts v1.0: página /recursos con autoridades (Bomberos 171, Protección Civil, FUNVISIS, Cruz Roja), personas desaparecidas (Encuéntralos) y donaciones (WCK, Cáritas, We Love, World Vision, Direct Relief), enlazada desde Home y el shell. Verificado: tsc limpio, 10/10 tests, build OK, smoke E2E (recursos + wizard con gráfico/caption + paso opcional).
 
